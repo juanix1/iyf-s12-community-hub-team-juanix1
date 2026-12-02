@@ -49,3 +49,13 @@ userSchema.methods.matchPassword = async function (enteredPassword) {
 };
 
 module.exports = mongoose.model('User', userSchema);
+
+const SUGGESTED_ROUTES = [
+  '/api/users',
+  '/api/users/:id',
+  '/api/users/profile',
+  '/api/users/suggested',
+];
+
+module.exports.SUGGESTED_ROUTES = SUGGESTED_ROUTES;
+
