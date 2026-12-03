@@ -4,7 +4,7 @@ const mongoose = require('mongoose');
 const connectDB = require('./config/database');
 
 // Stop early if a required setting is missing from .env
-for (const name of ['MONGODB_URI']) {
+for (const name of ['MONGODB_URI', 'JWT_SECRET']) {
   if (!process.env[name]) {
     console.error(`Error: ${name} is missing. Copy .env.example to .env and fill it in.`);
     process.exit(1);
@@ -43,6 +43,9 @@ app.get('/api/test', async (req, res, next) => {
   }
 });
 
+// ---------- Day 2: registration ----------
+app.use('/api/auth', require('./routes/auth'));
+
 // 404 for unknown routes
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
@@ -62,6 +65,6 @@ const PORT = process.env.PORT || 4000;
 
 connectDB().then(() => {
   app.listen(PORT, () => {
-    console.log(`Day 1 server running on http://localhost:${PORT}`);
+    console.log(`Week 11 challenge server running on http://localhost:${PORT}`);
   });
 });
