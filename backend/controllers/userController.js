@@ -26,8 +26,8 @@ async function updateProfile(req, res) {
 
     const updatedUser = await User.findByIdAndUpdate(
       req.user.id,
-      { name, bio, avatar },
-      { new: true }
+      
+      { new: true, runValidators: true }
     ).select('-password');
 
     if (!updatedUser) {
