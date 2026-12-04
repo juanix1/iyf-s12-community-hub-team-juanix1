@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// This is what a user looks like in the database
 const userSchema = new mongoose.Schema({
   name: {
     type: String,
@@ -17,20 +16,14 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
-    minlength: 6
+    minlength: 6,
+    select: false
   },
   role: {
     type: String,
-    enum: ['student', 'admin'],
-    default: 'student'
-  },
-  bio: {
-    type: String,
-    default: ''
+    enum: ['user', 'admin'],
+    default: 'user'
   }
 }, { timestamps: true });
 
-// Create the User model
-const User = mongoose.model('User', userSchema);
-
-module.exports = User;
+module.exports = mongoose.models.User || mongoose.model('User', userSchema);
