@@ -51,4 +51,10 @@ const register = async (req, res, next) => {
   }
 };
 
-module.exports = { register, generateToken };
+// Day 3: GET /api/auth/me - who am I? (needs a valid token)
+const getMe = (req, res) => {
+  const { _id, username, email, role, createdAt } = req.user;
+  res.json({ id: _id, username, email, role, createdAt });
+};
+
+module.exports = { register, getMe, generateToken };
